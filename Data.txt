@@ -1,0 +1,34 @@
+# ACCOUNT number name type(SAVINGS/CURRENT/WALLET) balance
+ACCOUNT 1001 Ali SAVINGS 50000
+ACCOUNT 1002 Sara CURRENT 200000
+ACCOUNT 1003 Bilal WALLET 10000
+ACCOUNT 1004 Hina SAVINGS 80000
+
+# TXN type from to amount time(minutes)   (to = 0 when it is not a transfer)
+
+# Ali: normal spending, then one big withdrawal (amount spike)
+TXN DEPOSIT 1001 0 5000 10
+TXN WITHDRAW 1001 0 2000 20
+TXN WITHDRAW 1001 0 1500 40
+TXN WITHDRAW 1001 0 1800 60
+TXN WITHDRAW 1001 0 12000 90
+
+# Bilal: many small payments in a few minutes, then a big one (velocity + spike + drain)
+TXN WITHDRAW 1003 0 100 100
+TXN WITHDRAW 1003 0 100 102
+TXN WITHDRAW 1003 0 100 104
+TXN WITHDRAW 1003 0 100 106
+TXN WITHDRAW 1003 0 9000 108
+
+# Hina: account almost emptied (balance drain)
+TXN DEPOSIT 1004 0 1000 200
+TXN WITHDRAW 1004 0 70000 300
+
+# Sara: a normal transfer to Ali
+TXN TRANSFER 1002 1001 5000 400
+
+# These lines are wrong on purpose, to show the exceptions
+TXN WITHDRAW 1003 0 50000 500
+TXN WITHDRAW 1004 0 90000 510
+TXN TRANSFER 1002 9999 100 520
+TXN WITHDRAW 1001 0 abc 600
